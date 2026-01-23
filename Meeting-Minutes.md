@@ -1,0 +1,82 @@
+## Jan 15 at 1:00 PM
+
+**Attendance**  
+All group members were present.
+
+### Agenda
+- Discuss potential novel features for the project
+- Decide on tech stack
+- Outline application flow and sprint planning
+- Decide meeting schedule and workflow tools
+
+### Discussion
+- Proposed a novel feature called **Watch Party**.
+- Identified key pain points in current cinema booking systems:
+  - When booking on behalf of friends, one person has to collect payments afterward.
+  - Difficulty coordinating seat selection with friends before seats get taken.
+- Brainstormed how Watch Party would work: 
+  - Allows a **party leader** to select seats for everyone without paying for others.
+  - A **shareable invite link** will be generated. Friends must **sign up** and **add payment information** before joining.
+- Created rough UI sketches, which helped determine which features to prioritize for **Sprint 2**.
+- Discussed and agreed on using T3 as the tech stack.
+- Walked through the overall **web application flow**.
+- Reviewed which features will be implemented in which sprint.
+- Decided to use **GitHub Projects** instead of Jira for workflow management since it can be publicly viewed.
+- Established meeting cadence:
+  - **In-person meetings:** Tuesdays after class
+  - **Online meetings:** Saturdays (time to be confirmed before each meeting)
+
+### Draft of Functional Features
+- **Movie & Showtime Selection**
+  - Choose movie
+  - Choose timeslot
+  - Grey out fully booked showtimes
+- **Booking**
+  - User selects number of seats from seat map
+  - System auto-assigns next available seats starting from A1 in ascending order
+- **Review Booking Details**
+  - Display user details, showtime details, and seat details
+- **Order History / Cancellation**
+  - Show booked tickets with QR code
+  - Allow cancellations
+- **Seat Selection with Live Updates**
+- **Email Confirmation with PDF Generation**
+- **(Optional) AI Chatbot**
+- **(Optional) Watch Party**
+
+### Non-Functional Features
+- Authentication
+
+### Outcomes
+- Agreed to explore Watch Party as a differentiating feature
+- Confirmed stack T3
+- Finalized meeting schedule
+- Chose GitHub Projects for task management
+
+
+---
+
+## Jan 20 at 1:00 PM
+
+**Attendance**  
+All group members were present.
+
+### Agenda
+- Expand on Watch Party feasibility
+- Discuss additional UI/UX ideas
+- Sketch user flows
+
+### Discussion
+- Proposed the idea of adding a **3D view of the theater** for seat visualization.
+- Discussed the **concurrency challenges** involved in implementing Watch Party.
+- Sketched detailed **user flows** for:
+  - Regular booking
+  - Watch Party booking
+- Concluded that Watch Party is feasible **if kept simple**, specifically:
+  - No filtering logic based on number of party members
+  - No immediate seat locking before actual seat selection
+
+### Outcomes
+- Agreed Watch Party can be implemented with simplified constraints, favoring this feature over Interactive 3D Seat Map View
+- Improved clarity on how regular booking differs from Watch Party flow
+- Identified concurrency as a key technical consideration going forward
