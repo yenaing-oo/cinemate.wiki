@@ -51,8 +51,7 @@ This keeps work small, reviewable, and easier to merge.
 
 ---
 
-## Branching Rule
-
+## Branching Strategy
 This project follows the **Feature Branch Workflow** (GitHub Flow style), where all work is done in short-lived branches created from `main` and merged back into `main` via Pull Requests.
 
 Reference: https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow
