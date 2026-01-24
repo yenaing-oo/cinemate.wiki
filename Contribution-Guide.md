@@ -47,6 +47,22 @@ Large issues should be split into smaller sub-issues. Each sub-issue that involv
 
 This keeps work small, reviewable, and easier to merge.
 
+> The parent issue acts as a **tracking issue** (no branch is created for it).
+
+---
+
+## Branching Rule
+
+This project follows the **Feature Branch Workflow** (GitHub Flow style), where all work is done in short-lived branches created from `main` and merged back into `main` via Pull Requests.
+
+Reference: https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow
+
+Rules:
+- **All branches are created from `main`**
+- **All Pull Requests merge back into `main`**
+- Sub-issues do **not** branch off other branches
+- If a sub-issue depends on another, merge the dependency first.
+
 ---
 
 ## Keeping Your Branch Up to Date
@@ -61,28 +77,6 @@ To reduce merge conflicts, regularly sync your branch with `main`.
     git merge main
 
 Do this frequently, especially before opening or updating a PR.
-
----
-
-### Keeping Sub-Issue Branches in Sync
-
-When a large issue is split into sub-issues:
-
-- Create sub-issue branches **from the issue branch**, not `main`.
-- Open sub-issue PRs **into the issue branch**.
-- Only merge the issue branch into `main` once all sub-issues are complete.
-
-#### Syncing your sub-issue branch
-
-Regularly pull updates from the issue branch to avoid conflicts:
-
-    git checkout <issue-branch>
-    git pull origin <issue-branch>
-
-    git checkout <sub-issue-branch>
-    git merge <issue-branch>
-
-Do this often, especially before pushing changes or requesting a review.
 
 ---
 
