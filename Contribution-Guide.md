@@ -45,9 +45,7 @@ Large issues should be split into smaller sub-issues. Each sub-issue that involv
 
 <img width="978" height="627" alt="image" src="https://github.com/user-attachments/assets/8a3261ca-7fad-45f9-9583-55c322aefa58" />
 
-This keeps work small, reviewable, and easier to merge.
-
-> The parent issue acts as a **tracking issue** (no branch is created for it).
+The parent issue acts as a **tracking issue** (no branch is created for it). This keeps work small, reviewable, and easier to merge.
 
 ---
 
