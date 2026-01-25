@@ -2,6 +2,19 @@
 
 This document outlines the branching strategy and GitHub workflow used for collaborating on this project.
 
+---
+
+## Branching Strategy
+This project follows the **Feature Branch Workflow** (GitHub Flow style), where all work is done in short-lived branches created from `main` and merged back into `main` via Pull Requests.
+
+Reference: https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow
+
+Rules:
+- **All branches are created from `main`**
+- **All Pull Requests merge back into `main`**
+- Sub-issues do **not** branch off other branches
+- If a sub-issue depends on another, merge the dependency first.
+
 
 ## Branch Naming Convention
 
@@ -49,19 +62,6 @@ The parent issue acts as a **tracking issue** (no branch is created for it). Thi
 
 ---
 
-## Branching Strategy
-This project follows the **Feature Branch Workflow** (GitHub Flow style), where all work is done in short-lived branches created from `main` and merged back into `main` via Pull Requests.
-
-Reference: https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow
-
-Rules:
-- **All branches are created from `main`**
-- **All Pull Requests merge back into `main`**
-- Sub-issues do **not** branch off other branches
-- If a sub-issue depends on another, merge the dependency first.
-
----
-
 ## Keeping Your Branch Up to Date
 
 To reduce merge conflicts, regularly sync your branch with `main`.
@@ -90,8 +90,6 @@ Benefits:
 - Team visibility
 - Early CI feedback
 - Early detection of merge conflicts
-
----
 
 ### Link Your PR to the Issue
 
