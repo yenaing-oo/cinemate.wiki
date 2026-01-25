@@ -31,7 +31,7 @@ Branch name: `14-select-number-of-tickets`
 
 ## Creating a Branch from an Issue (Recommended)
 
-Always create branches directly from the GitHub issue page using the **Create a branch for this issue** button on an issue's page. This ensures:
+You can create branches directly from the GitHub issue page using the **Create a branch for this issue** button on an issue's page. This ensures:
 
 - Correct branch naming
 - Automatic linkage between the branch and the issue
