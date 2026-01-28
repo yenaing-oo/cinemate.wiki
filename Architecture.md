@@ -11,6 +11,11 @@ flowchart TB
         NextAuth["NextAuth.js"]
         GoogleOAuth["Google OAuth"]
         Prisma["Prisma Client"]
+        EmailService["Email Service"]
+    end
+    
+    subgraph External["External Services"]
+        EmailProvider["Email Provider"]
     end
     
     subgraph Database
@@ -34,6 +39,12 @@ flowchart TB
     %% tRPC and data access
     TRPCServer <-->|"Data access"| Prisma
     TRPCServer -.->|"Get session"| NextAuth
+    
+    %% Email flow
+    TRPCServer -->|"Trigger emails"| EmailService
+    NextAuth -->|"Send verification/welcome emails"| EmailService
+    EmailService -->|"Send via API"| EmailProvider
+    EmailProvider -->|"Delivery status"| EmailService
     
     %% OAuth
     NextAuth -->|"OAuth redirect"| GoogleOAuth
