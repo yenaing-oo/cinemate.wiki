@@ -80,3 +80,21 @@ All group members were present.
 - Agreed Watch Party can be implemented with simplified constraints, favoring this feature over Interactive 3D Seat Map View
 - Improved clarity on how regular booking differs from Watch Party flow
 - Identified concurrency as a key technical consideration going forward
+
+---
+
+## Jan 28 at 4:00 PM
+
+**Attendance**  
+All group members were present.
+
+### Agenda
+- Go through rubric items for Iteration 1 to make sure everything is checked off / meets requirements
+- Discuss plan to start breaking down user stories into dev tasks
+
+### Discussion
+- Updated architecture to distinguish between client and server components, and include email server (as per TA feedback)
+- Updated user stories to match desired watch party workflow
+   - A watch party is created _**after**_ selecting a showtime
+   - Payments are processed automatically from each party member after leader confirms the booking (including for leader)
+- Kelvin will begin breaking user stories down into dev tasks, which the team can look at and discuss together
