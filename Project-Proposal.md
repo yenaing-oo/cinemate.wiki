@@ -61,7 +61,7 @@ Our goal is to offer movie-goers the flexibility to plan group outings without t
 - As a party leader, I want to invite friends via email so that I can gather participants.
 - As a participant, I want to join a Watch Party so that my party leader can book tickets on my behalf.
 - As a participant, I want to view the Watch Party status so that I know who is attending and whether the booking is complete.
-- As a party leader, I want to select the showtime and seats for my entire party so that the group can attend together.
+- As a party leader, I want to select seats for my entire party so that the group can attend together.
 - As a party leader, I want to finalize the booking after confirming payment for my ticket so that everyone is reserved.
 
 **Email Confirmation**
