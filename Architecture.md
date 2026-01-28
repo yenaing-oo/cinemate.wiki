@@ -44,7 +44,6 @@ flowchart TB
     TRPCServer -->|"Trigger emails"| EmailService
     NextAuth -->|"Send verification/welcome emails"| EmailService
     EmailService -->|"Send via API"| EmailProvider
-    EmailProvider -->|"Delivery status"| EmailService
     
     %% OAuth
     NextAuth -->|"OAuth redirect"| GoogleOAuth
