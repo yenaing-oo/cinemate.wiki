@@ -98,3 +98,21 @@ All group members were present.
    - A watch party is created _**after**_ selecting a showtime
    - Payments are processed automatically from each party member after leader confirms the booking (including for leader)
 - Kelvin will begin breaking user stories down into dev tasks, which the team can look at and discuss together
+
+---
+
+## Feb 3 at 1:00 PM
+
+**Attendance**  
+All group members were present.
+
+### Agenda
+- Project set up locally
+- Assign tasks
+
+### Discussion
+- Dhairya will work on setting up an email server and sending test emails
+- Krish will work on collecting movie data for at least 10 movies
+   - Our plan is to hardcode movie details in the database (images will be loaded from links)
+- Kelvin will create Prisma schema for the data models, update the README for setup instructions
+- Hrutil will work on creating the a draft home page populated with hardcoded movies
