@@ -116,3 +116,22 @@ All group members were present.
    - Our plan is to hardcode movie details in the database (images will be loaded from links)
 - Kelvin will create Prisma schema for the data models, update the README for setup instructions
 - Hrutil will work on creating the a draft home page populated with hardcoded movies
+
+---
+
+## Feb 8 at 10:00 AM
+
+**Attendance**  
+All group members except Dhairya were present.
+
+### Agenda
+- Give updates on task progress
+- Discuss further tasks
+
+### Discussion
+- Hrutil will:
+   - open up a draft PR for adding the home page
+   - create an issue to create a basic way to book tickets
+- Krish will work on addressing comments on his PR
+- Kelvin will begin setting up a testing framework
+- Brought up how we need to pick up the pace if we intend to complete Sprint 2 on time
