@@ -135,3 +135,24 @@ All group members except Dhairya were present.
 - Krish will work on addressing comments on his PR
 - Kelvin will begin setting up a testing framework
 - Brought up how we need to pick up the pace if we intend to complete Sprint 2 on time
+
+
+---
+
+## Feb 24 at 3:00 PM
+
+**Attendance**  
+All group members except Hrutil were present. Hrutil is away on a trip.
+
+### Agenda
+- Give updates on task progress
+- Discuss further tasks
+- Discuss ideas for technical seminar
+
+### Discussion
+- Schedule sprint 2 evaluation for this Friday
+- Tanha will work on drafting Sequence Diagram for feature 1
+- Krish will continue creating unit tests, in addition to the ones he's done writing for Unit 1
+- Dhairya will continue working on the UI for ticket quantity and seat selection
+- Kelvin will continue working on implementing booking sessions
+- Kelvin will be responsible for the Technical Seminar presentation
