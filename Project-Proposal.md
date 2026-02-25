@@ -5,7 +5,7 @@
 **Team MatrixPlus**
 - [Dhairya Kachhia](https://github.com/DhairyaKachhia)
 - [Hrutil Patel](https://github.com/HrutilPatel)
-- [Kelvin Oo](https://github.com/yenaing-oo) (TPM)
+- [Kelvin Oo](https://github.com/yenaing-oo)
 - [Krish Patel](https://github.com/krrish267)
 - [Tanha Patel](https://github.com/Tanpatel)
 
