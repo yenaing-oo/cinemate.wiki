@@ -139,6 +139,19 @@ All group members except Dhairya were present.
 
 ---
 
+## Feb 19 at 10:00 AM
+
+**Attendance**  
+All group members except were present.
+
+### Agenda
+- Walk through changes in local dev setup with adoption of Supabase for authentication
+
+### Notes
+- This was more complicated than expected due to issues with cross platform compatibility
+
+---
+
 ## Feb 24 at 3:00 PM
 
 **Attendance**  
