@@ -25,9 +25,10 @@
 
     User->>UI: Open showtimes for the movie
     UI->>API: showtimes.getByMovie(movieId)
-    API->>DB: Query showtimes (by date/time)
+    API->>DB: Query showtimes (ordered by datetime)
     DB-->>API: Showtime list
-    API-->>UI: Grouped by date
+    API-->>UI: Showtime list
+    UI-->>UI: Group showtimes by date
 
     User->>UI: Select date
     UI-->>UI: Filter showtimes for selected date
@@ -37,4 +38,5 @@
     API->>DB: Create booking session (step: TICKET_QUANTITY)
     DB-->>API: Session
     API-->>UI: Session
-    UI-->>User: Navigate to /ticketing
+    UI-->>User: Redirect to Ticketing page
+```
