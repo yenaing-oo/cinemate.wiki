@@ -40,3 +40,44 @@
     API-->>UI: Session
     UI-->>User: Redirect to Ticketing page
 ```
+
+## Feature 2: Order History and Cancellation
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant UI as Next.js UI
+    participant API as tRPC API
+    participant DB as Prisma/Postgres
+
+    User->>UI: Open Bookings page
+    UI->>API: bookings.list
+    API->>DB: Query user's bookings, including showtime, movie, and seat details
+    DB-->>API: Booking list
+    API-->>UI: Booking list
+    UI-->>User: Render collapsible booking rows
+
+    User->>UI: Expand a booking row
+    UI-->>User: Show seat details, total amount, booking number, and status
+    Note over UI: Client checks if booking is cancellable<br/>(CONFIRMED status + within cancellation window)
+
+    alt Booking is eligible for cancellation
+        UI-->>User: Show "Cancel Booking" button
+        User->>UI: Click "Cancel Booking" → confirm dialog
+        User->>UI: Confirm cancellation
+        UI->>API: bookings.cancel(bookingId)
+        Note over API: Validate booking ownership and cancellation window server-side
+        API->>DB: Mark booking and tickets as CANCELLED,<br/>release held seats back to available
+        DB-->>API: Success
+        API-->>UI: { success: true }
+        UI-->>User: Toast "Booking cancelled successfully"
+        UI->>API: bookings.list (refetch)
+        API->>DB: Re-query bookings
+        DB-->>API: Updated list
+        API-->>UI: Updated booking list
+        UI-->>User: Booking row now shows "Cancelled"
+    else Booking is not cancellable
+        UI-->>User: No cancel option shown (or "Cancelled" label)
+    end
+```
