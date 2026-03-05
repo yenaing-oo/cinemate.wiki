@@ -137,5 +137,5 @@ sequenceDiagram
     API->>DB: Transaction:<br/>1. Mark seats as booked (isBooked: true, clear hold)<br/>2. Create Booking record (CONFIRMED)<br/>3. Create Ticket records per seat<br/>4. Update session → step: COMPLETED
     DB-->>API: Transaction committed
     API-->>UI: Success
-    UI-->>User: Redirect to /bookings
+    UI-->>User: Redirect to Bookings page.
 ```
