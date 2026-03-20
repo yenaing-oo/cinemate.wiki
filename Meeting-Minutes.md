@@ -169,3 +169,39 @@ All group members except Hrutil were present. Hrutil is away on a trip.
 - Dhairya will continue working on the UI for ticket quantity and seat selection
 - Kelvin will continue working on implementing booking sessions
 - Kelvin will be responsible for the Technical Seminar presentation
+
+---
+
+## Mar 11 at 5:00 PM
+
+**Attendance**  
+All group members present.
+
+### Agenda
+- Demo technical seminar presentation and gain feedback
+
+---
+
+## Mar 15 at 11:00 AM
+
+**Attendance**  
+All group members present.
+
+### Agenda
+- Discuss game plan for implementing final feature - Watch Party
+
+### Discussion
+- Schema changes necessary, user flow and UI for Watch Party
+- Task breakdown and assignment
+
+---
+
+## Mar 18 at 1:15 PM
+
+**Attendance**  
+All group members present.
+
+### Agenda
+- Progress update on Watch Party
+
+---
