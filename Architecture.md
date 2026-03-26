@@ -1,56 +1,52 @@
 ```mermaid
 flowchart TB
     subgraph Client["Client (Browser)"]
-        ClientComponents["Client Components<br/>(use client)"]
+        ClientComponents["Client Components"]
         TRPCClient["tRPC Client"]
     end
-    
+
     subgraph Server["Server (Next.js)"]
         ServerComponents["Server Components<br/>(default)"]
         TRPCServer["tRPC Server"]
-        NextAuth["NextAuth.js"]
-        GoogleOAuth["Google OAuth"]
-        Prisma["Prisma Client"]
+        SupabaseSSR["Supabase SSR Client"]
+        Prisma["Prisma Client (ORM)"]
         EmailService["Email Service"]
     end
-    
+
     subgraph External["External Services"]
-        EmailProvider["Email Provider"]
+        SupabaseAuth["Supabase Auth"]
+        Resend["Resend API"]
     end
-    
-    subgraph Database
+
+    subgraph Storage["Supabase PostgreSQL"]
         DB[(PostgreSQL)]
     end
-    
-    %% Server Components - Direct data access
-    ServerComponents -->|"Direct access"| Prisma
-    ServerComponents -->|"Get session"| NextAuth
-    
-    %% Client Components - tRPC only
+
+    %% Server Components use tRPC (not Prisma directly)
+    ServerComponents -->|"Calls procedures"| TRPCServer
+    ServerComponents -->|"Get session/user"| SupabaseSSR
+    SupabaseSSR -->|"Validate session"| SupabaseAuth
+
+    %% Client Components -> tRPC
     ClientComponents -->|"User interactions"| TRPCClient
     TRPCClient -->|"Queries/Mutations"| TRPCServer
     TRPCServer -->|"Typed responses"| TRPCClient
-    
-    %% Auth flow
-    ClientComponents -->|"Sign in/out"| NextAuth
-    NextAuth -->|"Session"| ClientComponents
-    NextAuth -->|"Session"| ServerComponents
-    
-    %% tRPC and data access
+
+    %% Auth/session via Supabase
+    ClientComponents -->|"Sign in/out, token refresh"| SupabaseAuth
+    SupabaseAuth -->|"Session state"| ClientComponents
+    TRPCServer -.->|"Get session/user"| SupabaseSSR
+    SupabaseSSR -->|"Auth context"| TRPCServer
+
+    %% tRPC + ORM
     TRPCServer <-->|"Data access"| Prisma
-    TRPCServer -.->|"Get session"| NextAuth
-    
-    %% Email flow
+
+    %% Email
     TRPCServer -->|"Trigger emails"| EmailService
-    NextAuth -->|"Send verification/welcome emails"| EmailService
-    EmailService -->|"Send via API"| EmailProvider
-    
-    %% OAuth
-    NextAuth -->|"OAuth redirect"| GoogleOAuth
-    GoogleOAuth -->|"Tokens"| NextAuth
-    NextAuth -->|"Store user/session"| Prisma
-    
-    %% Database
+    EmailService -->|"Send via API"| Resend
+
+    %% Shared storage backend
+    SupabaseAuth -->|"Auth users/sessions in DB"| DB
     Prisma -->|"SQL queries"| DB
     DB -->|"Results"| Prisma
 ```
