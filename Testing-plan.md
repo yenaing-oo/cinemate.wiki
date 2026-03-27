@@ -16,7 +16,7 @@
 
 ## Scope
 
-This is our testing scope for Sprint 2:
+This is our testing scope for Sprint 3:
 
 ### Tested Modules in the Backend (Server Side)
 * Movie Data Fetching and TMDB Integration
@@ -243,7 +243,7 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 
 ---
 
-# Testing Tools and Environment
+## Testing Tools and Environment
 
 ### Testing Framework
 - **Vitest** – Used to write and run unit tests for both frontend and backend logic.
@@ -267,14 +267,24 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 
 ---
 
-# CI/CD Regression Workflow
+## CI/CD Regression Workflow
 
 An automated CI pipeline was implemented using **GitHub Actions** to ensure code quality and reliability. Whenever code is pushed or a pull request is created, the pipeline automatically installs dependencies, runs linting and formatting checks, and executes all unit tests using **Vitest**.
 
 This ensures that new changes do not break existing functionality and that the codebase remains consistent before being merged into the **main branch**.
 
 ---
+# Mutation Testing (Test effectiveness)
+* Stryker Mutator (StrykerJS) – Used to evaluate the effectiveness of the test suite by introducing small changes (mutants) into the code and verifying whether tests detect them.
 
+* Mutation testing was run separately for different features using custom Stryker configuration files.
+
+* Vitest runner (@stryker-mutator/vitest-runner) – Integrated with Stryker to execute existing Vitest test suites against generated mutants.
+
+* High mutation score thresholds were enforced to ensure strong test coverage and robustness.
+
+
+---
 # Terms / Acronyms
 
 | Term / Acronym | Definition |
