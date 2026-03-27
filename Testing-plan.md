@@ -482,6 +482,20 @@ This ensures that new changes do not break existing functionality and that the c
 
 * High mutation score thresholds were enforced to ensure strong test coverage and robustness.
 
+#### Feature 1:
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/7b553cd9-4d85-405c-972e-5d6992b2197b" />
+
+#### Feature 2:
+<img width="800" height="250" alt="image" src="https://github.com/user-attachments/assets/aadea089-eb14-44ff-bb8d-c8305d01e056" />
+
+#### Feature 3:
+<img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/2f5f3445-0df4-4fe5-bb72-fe292c861223" />
+
+#### Feature 4:
+<img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/e73c4f41-922c-4df0-b04c-cf6435e039f0" />
+
+#### Feature 5:
+<img width="800" height="250" alt="image" src="https://github.com/user-attachments/assets/9d5b1704-9420-44b2-9def-88e99c053426" />
 
 ---
 # Terms / Acronyms
