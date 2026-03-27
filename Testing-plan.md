@@ -94,6 +94,41 @@ Verifies that when movie data exists in the database, the nowPlaying procedure c
 2. **Empty Database Handling:**
 Verifies that when no movies exist in the database, the nowPlaying procedure returns an empty array without errors.
 
+### Acceptance Tests
+
+#### 1. User Story  : As a user, I want to browse available movies so that I can choose which one to watch.
+
+**Steps:**
+- Go to http://bookcinemate.me/  
+- The Home Screen will display recently released movies.  
+- Click on **"Movies"** from the dashboard.  
+- Under **"Now Playing"**, view all available movies with their basic attributes (poster, title, genre, runtime).
+
+#### 2. User Story:  As a user, I want to see the details for a movie including name, description, runtime, genre, current ratings, release date, cast, directors, languages.
+**Steps:** 
+* Go to [bookcinemate.me](http://bookcinemate.me/) website. 
+* Click on “Movies” from the dashboard.
+* Under “Now Playing”, you will see all the available movies, including their basic attributes like poster, title, genre and runtime. 
+* Click on any movie poster, which will then take you to a separate page.
+* This page will display details for a movie including name, description, runtime, genre, current ratings, release date, cast, directors, languages.
+
+#### 3. User Story: As a user, I want to see available showtimes so that I can pick a convenient timeslot.
+**Steps:**
+* Go to [bookcinemate.me](http://bookcinemate.me/) website.
+* Click on “Movies” from the dashboard.
+* Under “Now Playing”, you will see all the available movies, including their basic attributes like poster, title, genre and runtime. 
+* Click on any movie poster, which will then take you to a separate page.
+* This page will display details for a movie.
+* Click on the “Get Tickets”, which will take you to a different screen.
+* This screen will show all the available showtimes and dates, so you can select whichever you want.
+
+#### 4. User Story: As a user, I want to choose how many tickets to book so that I can purchase for myself or a group.
+ **Steps:**
+* Go to [bookcinemate.me](http://bookcinemate.me/) website.
+* Select a movie of your choice and click on “Get Tickets”.
+* Choose a showtime that suits you and click on “Continue with booking”.
+* In a “Tickets” box, you can select the number of seats you would like to and proceed.
+
 ---
 
 ## Core Feature 2: Order History and Cancellation
@@ -126,8 +161,35 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 
 1. **Booking cancellation:** Verifies that cancelling a confirmed booking within the allowed window correctly updates the booking status, cancels all associated tickets, and releases the booked seats in the database.
 
+### Acceptance Tests
+#### 12. User Story: As a user, I want to cancel a booking within allowed constraints so that I can handle changes in my schedule
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Complete all steps of movie booking where the showtime has at least a 2-hour gap from the current time.
+* Navigate to the "Bookings" menu available in the navigation bar.
+* You will see your upcoming movie schedule here.
+* Click on the movie to open up the dropdown options.
+* Click the ‘cancel booking’ button to cancel your movie plan.
+
+
+#### 13. User Story: As a user, I want to view my past bookings so that I can manage my ticket history.
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Complete all steps of movie booking.
+* Navigate to the "Bookings" menu available in the navigation bar.
+* You will see your upcoming movie schedule here.
+
+#### 14. User Story: As a user, I want to view my booked tickets and seat details so that I can access them at the cinema.
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Complete all steps of movie booking.
+* Navigate to the "Bookings" menu available in the navigation bar.
+* You will see your upcoming movie schedule here.
+* Click on a movie to open up the dropdown options.
+* You will be able to see ticket and seat details for the movie.
+
 ---
-## Core Feature 3: Order History and Cancellation
+## Core Feature 3: Email Confirmation
 
 ### Unit Tests
 
@@ -168,6 +230,28 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 1. **Confirmation email sending:** Verifies that the confirmation email procedure successfully sends an email for a valid user and returns a successful response, ensuring correct interaction between the API, database lookup, and email service.
 
 2. **Missing user email handling:** Verifies that the confirmation email procedure handles the case where the user does not exist by returning no result, ensuring the system safely handles invalid user data.
+
+### Acceptance Tests
+#### 10. User Story: As a user, I want to receive a confirmation email after completing my booking, so that I have clear proof of purchase and access to my ticket details.
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Click on a movie and press the ‘get tickets’ button to see available showtimes.
+* Select a showtime for the movie and in the pop-up, click the ‘continue with booking’ button to go with the standard booking process.
+* Select the required number of tickets by pressing the ‘+’ or ‘-’ button and then press the ‘select seats’ button.
+* Choose required seats by clicking on the seat. If the required number of seats are already selected, click on the selected seat to deselect it if you want to change your seat.
+* Click the ‘proceed to payment’ button. Enter your card details in the input section.
+* Click the ‘confirm reservation’ button to book your tickets.
+* You will redirect to the ‘Bookings’ page and you will receive a confirmation email with your tickets.
+
+#### 11. User Story: As a user, I want to receive a confirmation email after cancellation of my tickets.
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Complete all steps of movie booking where the showtime has at least a 2-hour gap from the current time.
+* Navigate to the "Bookings" menu available in the navigation bar.
+* You will see your upcoming movie schedule here.
+* Click on the movie to open up the dropdown options.
+* Click the ‘cancel booking’ button to cancel your movie plan.
+* On success, you will receive an email confirming cancellation of your ticket.
 
 ---
 
@@ -211,6 +295,7 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 
 2. **Seat availability validation:** Verifies that booking is rejected when selected seats are already booked or held by another user, ensuring the system enforces seat availability and maintains correct session state.
 
+### Acceptance Tests
 
 ---
 ## Core Feature 5: Watch Party
@@ -240,6 +325,68 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 1. **Watch party creation:** Verifies that a watch party can be successfully created for a showtime, with the correct host, name, showtime, and generated invite code stored in the system.
 
 2. **Watch party joining:** Verifies that a user can successfully join a watch party using a valid invite code and is added to the participant list in the database.
+
+### Acceptance Tests
+
+#### 1. User Story: As a party leader, I want to select the seats for my entire party so that the group can attend together.
+
+**Steps:** 
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Navigate to the "Watch Party" menu available in the navigation bar.
+* Scroll down the page and find the party that you initiated; you will see a card view for that party with an open status.
+* Click the "Open Party" button to view party details.
+* Navigate to the bottom right of the page and click "Book Tickets."
+* Here you will see the seat selection where you can click and select the seats for your teammates. Once you confirm the seats, click "Proceed to Payment."
+
+
+
+#### 2. User Story: As a participant, I want to view the Watch Party status so that I know who is attending and whether the booking is complete.
+
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Navigate to the "Watch Party" menu available in the navigation bar.
+* Scroll to the end of the page and, if you are part of any Watch Party, you will see a card view for that party.
+* Click the "Open Party" button to view party details.
+* Here you will see more details about the party, including movie details, other users who have joined the party, and individual payment shares. You will also be able to see a label called "Booked" if the movie night is confirmed.
+
+
+#### 3. User Story: As a participant, I want to join a Watch Party so that my party leader can book tickets on my behalf.
+
+**Steps:** 
+* Once the leader invites you to their Watch Party, you will receive an email with the Watch Party invite code.
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Navigate to the "Watch Party" menu available in the navigation bar.
+* Enter the invite code which you received in the email.
+* Click the "Open watch party" button to join this party.
+* Upon success, you will be able to see details about this Watch Party, including movie details, other users who have joined the party, and individual payment shares.
+
+
+
+#### 4. User Story: As a party leader, I want to invite friends via email so that I can gather participants.
+
+**Steps:**  
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Select the movie you want to watch with your friends.
+* Click on the "Get Tickets" button.
+* Select the date and time you want to go with your friends for the Watch Party.
+* Once you select the time slot, a pop-up will ask you if you want to create a Watch Party or continue with booking. Click "Create Watch Party."
+* You will see the option to add an email. Enter the email addresses of the friends whom you want to invite.
+
+
+#### 5. User Story: As a party leader, I want to create a Watch Party so that I can invite friends for a movie outing.
+**Steps:** 
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* From the home screen, select the movie that you want to watch with your friends.
+* You will see movie details here. Click the "Get Ticket" button to see available showtimes.
+* From all available showtimes, select the date and time that you wish for the movie.
+* You will see a pop-up asking whether you want to create a Watch Party or continue. Click "Create Watch Party" to initiate the group booking.
+* with traditional movie booking.
+* Click the ‘create watch party’ button to begin the watch party for the movie and the showtime.
+* Enter your friend's email where it asks for recipients. Click the ‘+’ icon to save the email for the party.
+* Click the ‘send invite’ button to send an email invite to your friend and create a watch party with them for the movie.
+* You will navigate to the watch party page.
+
+
 
 ---
 
