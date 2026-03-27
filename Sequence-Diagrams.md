@@ -139,3 +139,82 @@ sequenceDiagram
     API-->>UI: Success
     UI-->>User: Redirect to Bookings page.
 ```
+
+## Feature 5: Watch Party
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Leader as Party Leader
+    participant UI as Next.js UI
+    participant API as tRPC API
+    participant DB as Prisma/Postgres
+    participant Email as Email Service
+    actor Guest as Participant
+
+    Note over Leader,DB: Leader selects a showtime on the movie page and the WatchPartyDialog opens.
+
+    Leader->>UI: Click "Create watch party" in WatchPartyDialog
+    UI-->>Leader: Show invite email fields (step: invite)
+
+    Leader->>UI: Enter invitee email addresses and submit
+    UI->>API: watchParty.create(showtimeId, emails)
+    Note over API: Validate emails (no self-invite)<br/>Generate unique invite code
+    API->>DB: INSERT WatchParty (hostUserId, showtimeId, inviteCode, status: OPEN)
+    DB-->>API: WatchParty record
+    API-->>Email: Send invitation emails (fire-and-forget)
+    Email-->>Guest: Invitation email with invite code
+    API-->>UI: WatchParty { id, inviteCode, ... }
+    UI->>API: watchParty.listMine.invalidate()
+    UI-->>Leader: Redirect to /watch-party/{partyId}
+
+    Note over Leader,DB: Leader is now on the Watch Party detail page.<br/>Status: OPEN. Invite code is displayed.
+
+    Leader->>UI: View watch party detail page
+    UI->>API: watchParty.getById(partyId)
+    API->>DB: Query WatchParty (must be host or participant)
+    DB-->>API: WatchParty with participants, showtime, movie
+    API-->>UI: Watch party detail (viewerRole: LEADER)
+    UI-->>Leader: Show invite code, participant list, booking window countdown
+
+    Note over Guest,DB: Participant received the email and navigates to /watch-party.
+
+    Guest->>UI: Navigate to /watch-party page
+    UI->>API: watchParty.listMine (joined parties)
+    API->>DB: Query watch parties where user is participant
+    DB-->>API: Joined parties list
+    API-->>UI: Party lists
+    UI-->>Guest: Show invite code entry panel + party lists
+
+    Guest->>UI: Enter invite code and submit
+    UI->>API: watchParty.join(inviteCode)
+    Note over API: Normalize code<br/>Look up party by inviteCode<br/>Validate: not host, not already joined, status OPEN
+    API->>DB: UPDATE WatchParty → connect participant
+    DB-->>API: Updated party
+    API-->>UI: { id, joined: true }
+    UI->>API: watchParty.listMine.invalidate()
+    UI-->>Guest: Redirect to /watch-party/{partyId}
+
+    Note over Guest,DB: Participant is now on the detail page.
+
+    Guest->>UI: View watch party detail page
+    UI->>API: watchParty.getById(partyId)
+    API->>DB: Query WatchParty
+    DB-->>API: WatchParty detail
+    API-->>UI: Watch party detail (viewerRole: PARTICIPANT)
+    UI-->>Guest: Show party members, status, leader info
+
+    Note over Leader,DB: When the leader is ready, they start the group booking.<br/>Booking window closes 1 hour before the showtime.
+
+    Leader->>UI: Click "Book Tickets" on watch party detail page
+    UI->>API: bookingSession.createForWatchParty(watchPartyId)
+    Note over API: Validate: leader only, status not CONFIRMED, ≥1 participant<br/>ticketCount = 1 (leader) + participant count<br/>Check available seats >= ticketCount
+    API->>DB: Transaction:<br/>1. Delete any existing booking sessions for user<br/>2. CREATE BookingSession (watchPartyId, ticketCount, step: TICKET_QUANTITY)<br/>3. UPDATE WatchParty → status: CONFIRMED
+    DB-->>API: BookingSession
+    API-->>UI: Success
+    UI-->>Leader: Redirect to /ticketing
+
+    Note over Leader,DB: Leader proceeds through the standard ticketing flow (Feature 3).<br/>Ticket quantity is locked to the party size.<br/>Leader selects seats for the entire group and pays for their own ticket only.
+```
+
+
