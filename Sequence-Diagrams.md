@@ -50,6 +50,7 @@ sequenceDiagram
     participant UI as Next.js UI
     participant API as tRPC API
     participant DB as Prisma/Postgres
+    participant Email as Resend Email Service
 
     User->>UI: Open Bookings page
     UI->>API: bookings.list
@@ -68,8 +69,13 @@ sequenceDiagram
         User->>UI: Confirm cancellation
         UI->>API: bookings.cancel(bookingId)
         Note over API: Validate booking ownership and cancellation window server-side
-        API->>DB: Mark booking and tickets as CANCELLED,<br/>release held seats back to available
-        DB-->>API: Success
+        API->>DB: Transaction:<br/>1. Mark booking as CANCELLED<br/>2. Mark all tickets as CANCELLED<br/>3. Release showtimeSeat rows (isBooked: false, clear holds)
+        DB-->>API: Transaction committed
+        
+        Note over API,Email: After commit, API sends cancellation email with refund details.<br/>Email failures are logged and do not affect response.
+        API->>Email: sendCancellationEmail(userEmail, booking details)
+        Email-->>User: Cancellation confirmation email delivered
+        
         API-->>UI: { success: true }
         UI-->>User: Toast "Booking cancelled successfully"
         UI->>API: bookings.list (refetch)
