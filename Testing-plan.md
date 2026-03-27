@@ -297,6 +297,58 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 
 ### Acceptance Tests
 
+#### 1. User Story: As a user, I want the system to automatically assign the best available seats so that I can book quickly without manual selection.
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website, choose a movie and showtime, and continue with booking.
+* Select the number of tickets and click Select Seats.
+* When the seat map opens, the system will automatically preselect available seats for your ticket count, trying to keep them together when possible.
+* These seats will appear in green and under the Selected Seat section, and you can either keep them and proceed or change them manually.
+
+
+#### 2. User Story: As a user, I want to manually select seats from an interactive seat map so that I can choose my preferred seats.
+**Steps:**
+Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+Start a booking and continue until you reach the seat selection page.
+Here you will see an interactive seat map with the screen layout and the available, occupied, and selected seat colors.
+If seats are already preselected, click those selected seats first to remove them, then click your preferred available seats.
+Your chosen seats will appear under Selected Seat, and once the number matches your ticket count, you can click Proceed to Payment.
+
+
+#### 3. User Story: As a user, I want my selected seats to remain temporarily reserved while I review my booking so that I don’t lose them during checkout.
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Start a booking, choose your ticket count, select your seats, and click Proceed to Payment.
+* On the checkout page, your selected seats will still appear in the booking summary.
+* You will also see a Time left countdown at the top of the booking flow.
+* During this active checkout period, those seats remain held for your session while you review the booking. If the session expires, you may need to select your seats again.
+
+
+
+#### 4. User Story: As a user, I want to review my booking details—including movie, showtime, and seat selection—before confirming my purchase.
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Start a booking and continue through ticket selection and seat selection until you reach checkout.
+* On the Review your booking page, you will see the movie title, showtime, ticket count, selected seats, price per ticket, and total amount.
+* Review these details carefully before entering payment information. If everything looks correct, click Confirm reservation to complete the purchase.
+
+
+#### 5. User Story: As a user, I want to securely enter my payment details so that I can complete my booking.
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Start a booking and continue until you reach the checkout page.
+* On the checkout page, you will see a section called Secure payment details and fields for Cardholder Name, Card Number, Expiry, and CVV.
+* Enter your card details here; if any value is invalid, the form will show validation and the Confirm reservation button will remain disabled.
+* Once all details are valid, you can complete the booking.
+
+
+#### 6. User Story: As a user, I want to be redirected to my ticket or order summary after a successful payment so that I can confirm my booking was successful immediately.
+**Steps:**
+* Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
+* Select a movie, click Get Tickets and choose a showtime
+* Click Continue with booking. 
+* Complete ticket selection, seat selection, and payment details,
+* Click Confirm reservation. 
+* After the payment is completed successfully, you will be redirected to the Bookings page, which acts as your order summary. Your latest booking will appear there and can be opened to confirm the booking details immediately.
 ---
 ## Core Feature 5: Watch Party
 
