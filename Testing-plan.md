@@ -461,8 +461,8 @@ Your chosen seats will appear under Selected Seat, and once the number matches y
 - **Visual Studio Code** as the development IDE
 
 ### Test Count
-- An average of **13 unit tests per core feature**
-- **Total: 39 tests**
+- **Total: 114 Unit Tests**
+- **Total: 10 Integration Tests**
 
 ---
 
