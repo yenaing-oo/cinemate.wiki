@@ -91,6 +91,7 @@ sequenceDiagram
     participant UI as Next.js UI
     participant API as tRPC API
     participant DB as Prisma/Postgres
+    participant Email as Resend Email Service
 
     Note over UI,DB: Booking session was created when user selected a showtime (Feature 1).<br/>Session has a countdown timer and expires after a fixed duration.
 
@@ -136,9 +137,15 @@ sequenceDiagram
     Note over API: Validate held seats still belong to user
     API->>DB: Transaction:<br/>1. Mark seats as booked (isBooked: true, clear hold)<br/>2. Create Booking record (CONFIRMED)<br/>3. Create Ticket records per seat<br/>4. Update session → step: COMPLETED
     DB-->>API: Transaction committed
+
+    Note over API,Email: After commit, API sends booking confirmation email(s).<br/>Email failures are logged and do not roll back booking.
+    API->>Email: sendBookingConfirmationEmails(confirmationEmails)
+    Email-->>User: Booking confirmation email delivered
+
     API-->>UI: Success
     UI-->>User: Redirect to Bookings page.
 ```
+
 
 ## Feature 5: Watch Party
 
