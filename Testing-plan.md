@@ -162,7 +162,7 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 1. **Booking cancellation:** Verifies that cancelling a confirmed booking within the allowed window correctly updates the booking status, cancels all associated tickets, and releases the booked seats in the database.
 
 ### Acceptance Tests
-#### 12. User Story: As a user, I want to cancel a booking within allowed constraints so that I can handle changes in my schedule
+#### 1. User Story: As a user, I want to cancel a booking within allowed constraints so that I can handle changes in my schedule
 **Steps:**
 * Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
 * Complete all steps of movie booking where the showtime has at least a 2-hour gap from the current time.
@@ -172,14 +172,14 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 * Click the ‘cancel booking’ button to cancel your movie plan.
 
 
-#### 13. User Story: As a user, I want to view my past bookings so that I can manage my ticket history.
+#### 2. User Story: As a user, I want to view my past bookings so that I can manage my ticket history.
 **Steps:**
 * Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
 * Complete all steps of movie booking.
 * Navigate to the "Bookings" menu available in the navigation bar.
 * You will see your upcoming movie schedule here.
 
-#### 14. User Story: As a user, I want to view my booked tickets and seat details so that I can access them at the cinema.
+#### 3. User Story: As a user, I want to view my booked tickets and seat details so that I can access them at the cinema.
 **Steps:**
 * Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
 * Complete all steps of movie booking.
@@ -232,7 +232,7 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 2. **Missing user email handling:** Verifies that the confirmation email procedure handles the case where the user does not exist by returning no result, ensuring the system safely handles invalid user data.
 
 ### Acceptance Tests
-#### 10. User Story: As a user, I want to receive a confirmation email after completing my booking, so that I have clear proof of purchase and access to my ticket details.
+#### 1. User Story: As a user, I want to receive a confirmation email after completing my booking, so that I have clear proof of purchase and access to my ticket details.
 **Steps:**
 * Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
 * Click on a movie and press the ‘get tickets’ button to see available showtimes.
@@ -243,7 +243,7 @@ Verifies that when no movies exist in the database, the nowPlaying procedure ret
 * Click the ‘confirm reservation’ button to book your tickets.
 * You will redirect to the ‘Bookings’ page and you will receive a confirmation email with your tickets.
 
-#### 11. User Story: As a user, I want to receive a confirmation email after cancellation of my tickets.
+#### 2. User Story: As a user, I want to receive a confirmation email after cancellation of my tickets.
 **Steps:**
 * Log in to the [bookcinemate.me](http://bookcinemate.me/) website.
 * Complete all steps of movie booking where the showtime has at least a 2-hour gap from the current time.
