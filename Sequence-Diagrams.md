@@ -88,6 +88,15 @@ sequenceDiagram
     end
 ```
 
+## Feature 3: Email Confirmation
+
+Emails are triggered as part of other feature workflows and do not require a separate sequence diagram.
+
+* **Booking Confirmation Email** triggered in Feature 4 (Booking)
+* **Cancellation Email** triggered in Feature 2 (Order History and Cancellation)
+* **Watch Party Invitation Email** triggered in Feature 5 (Watch Party)
+
+
 ## Feature 4: Booking
 
 ```mermaid
