@@ -10,6 +10,7 @@
 | V1 | 26 February, 2026 | Krish Patel | Initial Setup, mentioning scope and roles, add Test level for feature 1 |
 | V2 | 5 March, 2026 | Krish Patel | Updated scope, added test level for Core feature 2 and 4 |
 | V3 | 26 March, 2026 | Krish Patel | Added more test levels for al the features, updated scope, added mutation testing library |
+| V4 | 7 April, 2026 | Krish Patel | Added information regarding Load Testing|
 ---
 
 # Introduction
@@ -496,6 +497,9 @@ This ensures that new changes do not break existing functionality and that the c
 
 #### Feature 5:
 <img width="800" height="250" alt="image" src="https://github.com/user-attachments/assets/9d5b1704-9420-44b2-9def-88e99c053426" />
+---
+
+# Load Testing
 
 ---
 # Terms / Acronyms
