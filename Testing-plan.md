@@ -502,25 +502,48 @@ This ensures that new changes do not break existing functionality and that the c
 
 # Load Testing
 
+**Tool used:** k6.
+
+**Plan:** simulate heavy concurrent users on key flows (browse, booking, cancellation, watch party) with ramp-up and spike tests.
+Measure p95 latency, error rate, and throughput to find limits, fix bottlenecks, and re-test.
+
 ## Feature 1: Movie and Showtime Selection
-### Request Type 1:
-### Request Type 2:
+### Request Type 1: Read/GET
+ Request to fetch currently playing movies
+### Request Type 2: Read/GET
+ Request to fetch showtimes for the selected movie
 
-## Feature 2: Movie and Showtime Selection
-### Request Type 1:
-### Request Type 2:
+## Feature 2: Order History and Cancellation
+### Request Type 1: Read/GET
+ Request to retrieve the user’s booking history (bookings.list)
+### Request Type 2: Write/POST
+  Request to cancel a selected booking (bookings.cancel)
 
-## Feature 3: Movie and Showtime Selection
-### Request Type 1:
-### Request Type 2:
+## Feature 3: Email Confirmation
+### Request Type 1: Read/GET
+ Request to fetch available seats for the selected showtime (showtimeSeats.getByShowtime)
+### Request Type 2: Write/POST
+ Request to finalize the booking session to COMPLETED (bookingSession.update), which triggers the confirmation email flow.
 
-## Feature 4: Movie and Showtime Selection
-### Request Type 1:
-### Request Type 2:
 
-## Feature 5: Movie and Showtime Selection
-### Request Type 1:
-### Request Type 2:
+## Feature 4: Booking
+### Request Type 1: Read/GET
+ Retrieves the current seat map and availability for the selected showtime so seats can be chosen (showtimeSeats.getByShowtime)
+### Request Type 2: Write/POST
+ Submits selected seats and advances the booking session from seat selection to checkout (bookingSession.update)
+### Request Type 3: Write/POST
+ Moves the booking session back from checkout to seat selection to repeat the booking flow in load testing (bookingSession.update)
+
+
+## Feature 5: Watch Party
+### Request Type 1: Write/POST
+Creates the watch party and invite code.
+### Request Type 2: Write/POST
+Adds the invited participant to the party.
+### Request Type 3: Write/POST
+ Starts the group booking session.
+### Request Type 4: Write/POST
+ Submits selected seats and moves to checkout.
 
 ---
 # Terms / Acronyms
