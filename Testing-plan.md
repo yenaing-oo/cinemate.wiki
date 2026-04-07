@@ -503,15 +503,24 @@ This ensures that new changes do not break existing functionality and that the c
 # Load Testing
 
 ## Feature 1: Movie and Showtime Selection
+### Request Type 1:
+### Request Type 2:
 
 ## Feature 2: Movie and Showtime Selection
+### Request Type 1:
+### Request Type 2:
 
 ## Feature 3: Movie and Showtime Selection
+### Request Type 1:
+### Request Type 2:
 
 ## Feature 4: Movie and Showtime Selection
+### Request Type 1:
+### Request Type 2:
 
 ## Feature 5: Movie and Showtime Selection
-
+### Request Type 1:
+### Request Type 2:
 
 ---
 # Terms / Acronyms
