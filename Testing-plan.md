@@ -497,9 +497,21 @@ This ensures that new changes do not break existing functionality and that the c
 
 #### Feature 5:
 <img width="800" height="250" alt="image" src="https://github.com/user-attachments/assets/9d5b1704-9420-44b2-9def-88e99c053426" />
+
 ---
 
 # Load Testing
+
+## Feature 1: Movie and Showtime Selection
+
+## Feature 2: Movie and Showtime Selection
+
+## Feature 3: Movie and Showtime Selection
+
+## Feature 4: Movie and Showtime Selection
+
+## Feature 5: Movie and Showtime Selection
+
 
 ---
 # Terms / Acronyms
