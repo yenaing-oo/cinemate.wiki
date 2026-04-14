@@ -32,7 +32,7 @@ Our goal is to offer movie-goers the flexibility to plan group outings without t
 - tRPC (API and data transport)
 - Tailwind CSS (styling)
 - Prisma (ORM)
-- PostgreSQL (database)
+- Supabase (database & auth provider)
 
 ## User Stories
 
