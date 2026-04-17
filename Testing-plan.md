@@ -507,6 +507,8 @@ This ensures that new changes do not break existing functionality and that the c
 **Plan:** simulate heavy concurrent users on key flows (browse, booking, cancellation, watch party) with ramp-up and spike tests.
 Measure p95 latency, error rate, and throughput to find limits, fix bottlenecks, and re-test.
 
+- Load Test [report](https://github.com/yenaing-oo/cinemate/tree/main/load-tests/reports) 
+
 ## Feature 1: Movie and Showtime Selection
 ### Request Type 1: Read/GET
  Request to fetch currently playing movies
